@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alora Jewels | Minimal Fine Jewelry</title>
+  <meta name="description" content="Alora Jewels – minimalist, timeless jewelry crafted to be worn every day." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: { DEFAULT: '#FFD6DC', 50: '#FFF5F6', 100: '#FFEBEE', 200: '#FFD6DC', 300: '#FFBFC9', 400: '#F7A1B0', 500: '#E8788C' },
+            ink: '#2B2327',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body { font-family: 'Inter', sans-serif; color: #2B2327; background: #fff; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    .eyebrow { letter-spacing: .3em; font-size: .7rem; text-transform: uppercase; color: #E8788C; font-weight: 500; }
+    .link-underline { position: relative; }
+    .link-underline::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px; background: currentColor; transition: width .3s; }
+    .link-underline:hover::after { width: 100%; }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .faq-item.open .faq-body { max-height: 200px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .3s; }
+    .grain { background-image: radial-gradient(circle at 20% 20%, #FFEBEE 0, transparent 50%), radial-gradient(circle at 80% 70%, #FFD6DC 0, transparent 55%); }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .reveal { opacity: 0; }
+    ::selection { background: #FFD6DC; }
+    .product-img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .product:hover .product-img { transform: scale(1.06); }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- Preloader -->
+  <div id="loader" class="fixed inset-0 z-[100] bg-blush flex items-center justify-center">
+    <div class="text-center">
+      <i class="fa-regular fa-gem text-3xl text-ink mb-4"></i>
+      <p class="font-serif text-3xl tracking-[.3em] uppercase">Alora</p>
+    </div>
+  </div>
+
+  <!-- Announcement -->
+  <div class="bg-ink text-white text-center text-xs tracking-widest py-2.5 px-4">
+    <i class="fa-solid fa-truck-fast mr-2 text-blush"></i> COMPLIMENTARY SHIPPING ON ORDERS OVER $75 · WINTER COLLECTION IS LIVE
+  </div>
+
+  <!-- Navbar -->
+  <header id="nav" class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-blush/60">
+    <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#home" class="font-serif text-2xl tracking-[.25em] uppercase flex items-center gap-2">
+        <i class="fa-regular fa-gem text-blush-500 text-lg"></i> Alora
+      </a>
+      <ul class="hidden lg:flex items-center gap-9 text-sm">
+        <li><a href="#collections" class="link-underline">Collections</a></li>
+        <li><a href="#about" class="link-underline">Our Story</a></li>
+        <li><a href="#reviews" class="link-underline">Reviews</a></li>
+        <li><a href="#team" class="link-underline">Team</a></li>
+        <li><a href="#faq" class="link-underline">FAQ</a></li>
+        <li><a href="#contact" class="link-underline">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-5 text-lg">
+        <button aria-label="Search" class="hover:text-blush-500 transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button aria-label="Wishlist" class="hidden sm:block hover:text-blush-500 transition"><i class="fa-regular fa-heart"></i></button>
+        <button aria-label="Cart" class="relative hover:text-blush-500 transition">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="absolute -top-2 -right-2 bg-blush text-ink text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">2</span>
+        </button>
+        <button id="menuBtn" aria-label="Menu" class="lg:hidden"><i class="fa-solid fa-bars-staggered"></i></button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-blush/60 bg-white px-6 py-6 space-y-4 text-sm">
+      <a href="#collections" class="block">Collections</a>
+      <a href="#about" class="block">Our Story</a>
+      <a href="#reviews" class="block">Reviews</a>
+      <a href="#team" class="block">Team</a>
+      <a href="#faq" class="block">FAQ</a>
+      <a href="#contact" class="block">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden grain">
+    <div class="max-w-7xl mx-auto px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <p class="eyebrow hero-in mb-6">New · Winter 2026</p>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] hero-in">
+          Quiet luxury, <br /><em class="text-blush-500">worn daily.</em>
+        </h1>
+        <p class="mt-7 max-w-md text-ink/70 leading-relaxed hero-in">
+          Delicate, ethically sourced pieces designed to be layered, loved and never taken off. Minimal in form. Meaningful in every detail.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4 hero-in">
+          <a href="#collections" class="bg-ink text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-blush hover:text-ink transition">Shop Collection</a>
+          <a href="#about" class="border border-ink px-8 py-4 text-sm tracking-widest uppercase hover:bg-blush hover:border-blush transition">Our Story</a>
+        </div>
+        <div class="mt-12 flex items-center gap-8 text-xs text-ink/70 hero-in">
+          <span><i class="fa-solid fa-leaf text-blush-500 mr-2"></i>Ethically sourced</span>
+          <span><i class="fa-solid fa-shield-heart text-blush-500 mr-2"></i>2-year warranty</span>
+          <span class="hidden sm:inline"><i class="fa-solid fa-gift text-blush-500 mr-2"></i>Gift ready</span>
+        </div>
+      </div>
+
+      <div class="relative h-[420px] sm:h-[520px] hero-in">
+        <div class="absolute inset-0 m-auto w-[78%] h-[88%] bg-blush rounded-t-full translate-x-3 translate-y-3 opacity-70"></div>
+        <div id="heroGem" class="absolute inset-0 m-auto w-[78%] h-[88%] rounded-t-full overflow-hidden shadow-2xl shadow-blush-500/30">
+          <img src="https://images.unsplash.com/photo-1492714485642-dd6df6baafa2?auto=format&fit=crop&w=1000&q=75" alt="Gold minimalist rings on a white surface" class="w-full h-full object-cover" />
+        </div>
+        <div class="float-card absolute top-10 left-0 bg-white shadow-xl shadow-blush-500/10 px-5 py-4 flex items-center gap-3">
+          <i class="fa-solid fa-ring text-blush-500 text-xl"></i>
+          <div><p class="text-xs text-ink/50">Best seller</p><p class="font-serif text-lg leading-none">Lune Ring</p></div>
+        </div>
+        <div class="float-card absolute bottom-12 right-0 bg-white shadow-xl shadow-blush-500/10 px-5 py-4 flex items-center gap-3">
+          <div class="flex text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-xs"><b>4.9</b> · 2,400 reviews</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="bg-blush py-5 overflow-hidden border-y border-blush-300/50">
+    <div class="marquee-track font-serif text-2xl italic text-ink/80">
+      <span class="px-8">Rings <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Necklaces <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Earrings <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Bracelets <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Anklets <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Bridal <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Rings <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Necklaces <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Earrings <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Bracelets <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Anklets <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+      <span class="px-8">Bridal <i class="fa-solid fa-diamond text-xs mx-6 text-blush-500"></i></span>
+    </div>
+  </div>
+
+  <!-- Collections -->
+  <section id="collections" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16 reveal">
+        <p class="eyebrow mb-4">The Edit</p>
+        <h2 class="font-serif text-4xl lg:text-5xl">Pieces you'll reach for first</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Product -->
+        <article class="product reveal group">
+          <div class="relative aspect-[4/5] bg-blush-100 overflow-hidden flex items-center justify-center">
+            <img class="product-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?auto=format&fit=crop&w=700&q=75" alt="Lune Ring gold stone ring" />
+            <span class="absolute top-4 left-4 bg-white text-[10px] tracking-widest uppercase px-3 py-1">Best seller</span>
+            <button class="absolute bottom-4 inset-x-4 bg-ink text-white py-3 text-xs tracking-widest uppercase translate-y-16 group-hover:translate-y-0 transition duration-300">Add to bag</button>
+          </div>
+          <div class="pt-4 flex justify-between items-start"><div><h3 class="font-serif text-xl">Lune Ring</h3><p class="text-xs text-ink/50">18k gold vermeil</p></div><p class="text-sm">$68</p></div>
+        </article>
+        <article class="product reveal group">
+          <div class="relative aspect-[4/5] bg-blush overflow-hidden flex items-center justify-center">
+            <img class="product-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1611107683227-e9060eccd846?auto=format&fit=crop&w=700&q=75" alt="Aurora gold chain necklace" />
+            <span class="absolute top-4 left-4 bg-white text-[10px] tracking-widest uppercase px-3 py-1">New</span>
+            <button class="absolute bottom-4 inset-x-4 bg-ink text-white py-3 text-xs tracking-widest uppercase translate-y-16 group-hover:translate-y-0 transition duration-300">Add to bag</button>
+          </div>
+          <div class="pt-4 flex justify-between items-start"><div><h3 class="font-serif text-xl">Aurora Pendant</h3><p class="text-xs text-ink/50">Sterling silver · Zircon</p></div><p class="text-sm">$92</p></div>
+        </article>
+        <article class="product reveal group">
+          <div class="relative aspect-[4/5] bg-blush-100 overflow-hidden flex items-center justify-center">
+            <img class="product-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1704445010872-2faefdd733aa?auto=format&fit=crop&w=700&q=75" alt="Halo gold earrings" />
+            <button class="absolute bottom-4 inset-x-4 bg-ink text-white py-3 text-xs tracking-widest uppercase translate-y-16 group-hover:translate-y-0 transition duration-300">Add to bag</button>
+          </div>
+          <div class="pt-4 flex justify-between items-start"><div><h3 class="font-serif text-xl">Halo Hoops</h3><p class="text-xs text-ink/50">14k gold filled</p></div><p class="text-sm">$54</p></div>
+        </article>
+        <article class="product reveal group">
+          <div class="relative aspect-[4/5] bg-blush overflow-hidden flex items-center justify-center">
+            <img class="product-img absolute inset-0 w-full h-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1586878340506-af074f2ee999?auto=format&fit=crop&w=700&q=75" alt="Mira gold bangles and necklace" />
+            <span class="absolute top-4 left-4 bg-white text-[10px] tracking-widest uppercase px-3 py-1">Limited</span>
+            <button class="absolute bottom-4 inset-x-4 bg-ink text-white py-3 text-xs tracking-widest uppercase translate-y-16 group-hover:translate-y-0 transition duration-300">Add to bag</button>
+          </div>
+          <div class="pt-4 flex justify-between items-start"><div><h3 class="font-serif text-xl">Mira Chain Bracelet</h3><p class="text-xs text-ink/50">18k gold vermeil</p></div><p class="text-sm">$78</p></div>
+        </article>
+      </div>
+
+      <div class="text-center mt-14 reveal">
+        <a href="#contact" class="inline-block border-b border-ink pb-1 text-sm tracking-widest uppercase hover:text-blush-500 hover:border-blush-500 transition">View all pieces <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="pb-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-end justify-between mb-10 reveal">
+        <div><p class="eyebrow mb-3">@alorajewels</p><h2 class="font-serif text-3xl lg:text-4xl">Worn & loved</h2></div>
+        <a href="#" class="hidden sm:inline-block text-sm link-underline"><i class="fa-brands fa-instagram mr-2"></i>Follow us</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="#" class="reveal group relative aspect-square overflow-hidden bg-blush-100">
+          <img src="https://images.unsplash.com/photo-1578632297758-3a6c6de14be8?auto=format&fit=crop&w=600&q=75" alt="Wedding rings on a velvet box" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+          <span class="absolute inset-0 bg-blush/0 group-hover:bg-blush/50 transition flex items-center justify-center opacity-0 group-hover:opacity-100"><i class="fa-brands fa-instagram text-2xl"></i></span>
+        </a>
+        <a href="#" class="reveal group relative aspect-square overflow-hidden bg-blush-100">
+          <img src="https://images.unsplash.com/photo-1586878340506-af074f2ee999?auto=format&fit=crop&w=600&q=75" alt="Gold bangles and necklace" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+          <span class="absolute inset-0 bg-blush/0 group-hover:bg-blush/50 transition flex items-center justify-center opacity-0 group-hover:opacity-100"><i class="fa-brands fa-instagram text-2xl"></i></span>
+        </a>
+        <a href="#" class="reveal group relative aspect-square overflow-hidden bg-blush-100">
+          <img src="https://images.unsplash.com/photo-1704445010872-2faefdd733aa?auto=format&fit=crop&w=600&q=75" alt="Gold earrings on white cloth" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+          <span class="absolute inset-0 bg-blush/0 group-hover:bg-blush/50 transition flex items-center justify-center opacity-0 group-hover:opacity-100"><i class="fa-brands fa-instagram text-2xl"></i></span>
+        </a>
+        <a href="#" class="reveal group relative aspect-square overflow-hidden bg-blush-100">
+          <img src="https://images.unsplash.com/photo-1611107683227-e9060eccd846?auto=format&fit=crop&w=600&q=75" alt="Gold chain necklace" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+          <span class="absolute inset-0 bg-blush/0 group-hover:bg-blush/50 transition flex items-center justify-center opacity-0 group-hover:opacity-100"><i class="fa-brands fa-instagram text-2xl"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="bg-blush-50 py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal relative">
+        <div class="aspect-square bg-blush rounded-full max-w-md mx-auto overflow-hidden ring-8 ring-blush">
+          <img src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?auto=format&fit=crop&w=900&q=75" alt="Close-up of a handcrafted gold gemstone ring" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="absolute -bottom-4 right-4 sm:right-16 bg-white px-6 py-5 shadow-xl shadow-blush-500/10 text-center">
+          <p class="font-serif text-4xl">12<span class="text-blush-500">+</span></p>
+          <p class="text-xs text-ink/60">Years of craft</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow mb-4">Our Story</p>
+        <h2 class="font-serif text-4xl lg:text-5xl leading-tight mb-6">Less noise. More meaning.</h2>
+        <p class="text-ink/70 leading-relaxed mb-5">Alora began with a simple idea: fine jewelry shouldn't be reserved for special occasions. Each piece is sketched, cast and finished by hand in small batches, using recycled metals and conflict-free stones.</p>
+        <p class="text-ink/70 leading-relaxed mb-10">We design for the way you actually live — through morning coffee, late flights and everything in between.</p>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div><i class="fa-solid fa-recycle text-blush-500 text-xl mb-3"></i><h4 class="font-medium text-sm mb-1">Recycled metals</h4><p class="text-xs text-ink/60">100% responsibly reclaimed gold & silver.</p></div>
+          <div><i class="fa-solid fa-hand-sparkles text-blush-500 text-xl mb-3"></i><h4 class="font-medium text-sm mb-1">Handcrafted</h4><p class="text-xs text-ink/60">Finished by artisans, one at a time.</p></div>
+          <div><i class="fa-solid fa-droplet-slash text-blush-500 text-xl mb-3"></i><h4 class="font-medium text-sm mb-1">Waterproof</h4><p class="text-xs text-ink/60">Shower, swim, sleep. No fading.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-16 border-b border-blush">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+      <div class="reveal"><p class="font-serif text-5xl"><span class="count" data-to="48">0</span>k</p><p class="text-xs tracking-widest uppercase text-ink/50 mt-2">Happy customers</p></div>
+      <div class="reveal"><p class="font-serif text-5xl"><span class="count" data-to="320">0</span>+</p><p class="text-xs tracking-widest uppercase text-ink/50 mt-2">Unique designs</p></div>
+      <div class="reveal"><p class="font-serif text-5xl"><span class="count" data-to="35">0</span></p><p class="text-xs tracking-widest uppercase text-ink/50 mt-2">Countries shipped</p></div>
+      <div class="reveal"><p class="font-serif text-5xl"><span class="count" data-to="49" data-dec="1">0</span></p><p class="text-xs tracking-widest uppercase text-ink/50 mt-2">Average rating</p></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-3 gap-12 items-start">
+        <div class="reveal lg:sticky lg:top-28">
+          <p class="eyebrow mb-4">Customer Reviews</p>
+          <h2 class="font-serif text-4xl lg:text-5xl mb-8">Loved by thousands</h2>
+          <div class="flex items-end gap-4 mb-6">
+            <p class="font-serif text-7xl leading-none">4.9</p>
+            <div class="pb-2">
+              <div class="flex text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="text-xs text-ink/50 mt-1">Based on 2,418 reviews</p>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-3"><span class="w-3">5</span><div class="flex-1 h-1.5 bg-blush-100"><div class="bar h-full bg-blush-500" data-w="92%"></div></div><span class="w-8 text-ink/50">92%</span></div>
+            <div class="flex items-center gap-3"><span class="w-3">4</span><div class="flex-1 h-1.5 bg-blush-100"><div class="bar h-full bg-blush-500" data-w="5%"></div></div><span class="w-8 text-ink/50">5%</span></div>
+            <div class="flex items-center gap-3"><span class="w-3">3</span><div class="flex-1 h-1.5 bg-blush-100"><div class="bar h-full bg-blush-500" data-w="2%"></div></div><span class="w-8 text-ink/50">2%</span></div>
+            <div class="flex items-center gap-3"><span class="w-3">2</span><div class="flex-1 h-1.5 bg-blush-100"><div class="bar h-full bg-blush-500" data-w="1%"></div></div><span class="w-8 text-ink/50">1%</span></div>
+            <div class="flex items-center gap-3"><span class="w-3">1</span><div class="flex-1 h-1.5 bg-blush-100"><div class="bar h-full bg-blush-500" data-w="0%"></div></div><span class="w-8 text-ink/50">0%</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+          <article class="reveal border border-blush p-7 hover:bg-blush-50 transition">
+            <div class="flex text-amber-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <h4 class="font-serif text-xl mb-2">Wear it every single day</h4>
+            <p class="text-sm text-ink/70 leading-relaxed mb-5">I've had my Lune ring for 8 months and it still looks brand new, even after the gym and the shower.</p>
+            <div class="flex items-center gap-3 text-xs"><span class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-semibold">SA</span><div><p class="font-medium">Sana A.</p><p class="text-ink/50"><i class="fa-solid fa-circle-check text-blush-500 mr-1"></i>Verified buyer</p></div></div>
+          </article>
+          <article class="reveal border border-blush p-7 hover:bg-blush-50 transition">
+            <div class="flex text-amber-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <h4 class="font-serif text-xl mb-2">Packaging is a gift in itself</h4>
+            <p class="text-sm text-ink/70 leading-relaxed mb-5">Arrived beautifully wrapped. My sister cried when she opened her pendant. Shipping was fast too.</p>
+            <div class="flex items-center gap-3 text-xs"><span class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-semibold">EM</span><div><p class="font-medium">Emma M.</p><p class="text-ink/50"><i class="fa-solid fa-circle-check text-blush-500 mr-1"></i>Verified buyer</p></div></div>
+          </article>
+          <article class="reveal border border-blush p-7 hover:bg-blush-50 transition">
+            <div class="flex text-amber-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+            <h4 class="font-serif text-xl mb-2">Sits perfectly layered</h4>
+            <p class="text-sm text-ink/70 leading-relaxed mb-5">The chain bracelet stacks so well with my watch. Slightly smaller than expected, so size up if in between.</p>
+            <div class="flex items-center gap-3 text-xs"><span class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-semibold">HK</span><div><p class="font-medium">Hira K.</p><p class="text-ink/50"><i class="fa-solid fa-circle-check text-blush-500 mr-1"></i>Verified buyer</p></div></div>
+          </article>
+          <article class="reveal border border-blush p-7 hover:bg-blush-50 transition">
+            <div class="flex text-amber-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <h4 class="font-serif text-xl mb-2">Minimal and elegant</h4>
+            <p class="text-sm text-ink/70 leading-relaxed mb-5">Exactly the understated look I wanted. Customer support helped me pick the right size within minutes.</p>
+            <div class="flex items-center gap-3 text-xs"><span class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-semibold">LR</span><div><p class="font-medium">Layla R.</p><p class="text-ink/50"><i class="fa-solid fa-circle-check text-blush-500 mr-1"></i>Verified buyer</p></div></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials slider -->
+  <section id="testimonials" class="py-24 lg:py-32 bg-blush relative overflow-hidden">
+    <i class="fa-solid fa-quote-left absolute top-10 left-10 text-[10rem] text-white/40"></i>
+    <div class="max-w-3xl mx-auto px-6 text-center relative reveal">
+      <p class="eyebrow mb-6 !text-ink/60">Testimonials</p>
+      <div class="relative min-h-[260px]">
+        <div class="t-slide absolute inset-0">
+          <p class="font-serif text-2xl sm:text-4xl leading-snug">“Alora redefined what everyday jewelry means to me. Simple, strong and unmistakably beautiful.”</p>
+          <p class="mt-8 text-sm font-medium">Ayesha Khan</p><p class="text-xs text-ink/60">Fashion Editor</p>
+        </div>
+        <div class="t-slide absolute inset-0 opacity-0 pointer-events-none">
+          <p class="font-serif text-2xl sm:text-4xl leading-snug">“I commissioned my wedding set with Alora. Every detail was thoughtful, from the first sketch to the final polish.”</p>
+          <p class="mt-8 text-sm font-medium">Marium & Daniyal</p><p class="text-xs text-ink/60">Bridal client</p>
+        </div>
+        <div class="t-slide absolute inset-0 opacity-0 pointer-events-none">
+          <p class="font-serif text-2xl sm:text-4xl leading-snug">“Our boutique’s fastest-selling line. Customers keep coming back for more.”</p>
+          <p class="mt-8 text-sm font-medium">Noor Fatima</p><p class="text-xs text-ink/60">Boutique owner</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-5 mt-4">
+        <button id="tPrev" aria-label="Previous" class="w-11 h-11 rounded-full border border-ink/30 hover:bg-ink hover:text-white transition"><i class="fa-solid fa-arrow-left"></i></button>
+        <div id="tDots" class="flex gap-2"></div>
+        <button id="tNext" aria-label="Next" class="w-11 h-11 rounded-full border border-ink/30 hover:bg-ink hover:text-white transition"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section class="py-20 border-b border-blush">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="eyebrow mb-10 reveal !text-ink/50">Trusted by leading boutiques & stylists</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
+        <div class="reveal font-serif text-2xl text-ink/40 hover:text-ink transition"><i class="fa-solid fa-spa mr-2"></i>Maison Lune</div>
+        <div class="reveal font-serif text-2xl text-ink/40 hover:text-ink transition"><i class="fa-solid fa-feather mr-2"></i>Plume</div>
+        <div class="reveal font-serif text-2xl text-ink/40 hover:text-ink transition"><i class="fa-solid fa-sun mr-2"></i>Solène</div>
+        <div class="reveal font-serif text-2xl text-ink/40 hover:text-ink transition"><i class="fa-solid fa-moon mr-2"></i>Noir&Co</div>
+        <div class="reveal font-serif text-2xl text-ink/40 hover:text-ink transition"><i class="fa-solid fa-seedling mr-2"></i>Verdé</div>
+        <div class="reveal font-serif text-2xl text-ink/40 hover:text-ink transition"><i class="fa-solid fa-crown mr-2"></i>Reine</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16 reveal">
+        <p class="eyebrow mb-4">The Makers</p>
+        <h2 class="font-serif text-4xl lg:text-5xl">The people behind Alora</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="reveal group text-center">
+          <div class="aspect-[3/4] bg-blush-100 mb-5 flex items-center justify-center relative overflow-hidden">
+            <span class="font-serif text-7xl text-blush-500 group-hover:scale-110 transition duration-500">AN</span>
+            <div class="absolute bottom-0 inset-x-0 py-4 bg-ink/90 text-white flex justify-center gap-5 translate-y-full group-hover:translate-y-0 transition duration-300">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <h3 class="font-serif text-2xl">Alina Noor</h3><p class="text-xs tracking-widest uppercase text-ink/50 mt-1">Founder & Creative Director</p>
+        </div>
+        <div class="reveal group text-center">
+          <div class="aspect-[3/4] bg-blush mb-5 flex items-center justify-center relative overflow-hidden">
+            <span class="font-serif text-7xl text-white group-hover:scale-110 transition duration-500">ZM</span>
+            <div class="absolute bottom-0 inset-x-0 py-4 bg-ink/90 text-white flex justify-center gap-5 translate-y-full group-hover:translate-y-0 transition duration-300">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <h3 class="font-serif text-2xl">Zain Malik</h3><p class="text-xs tracking-widest uppercase text-ink/50 mt-1">Head Goldsmith</p>
+        </div>
+        <div class="reveal group text-center">
+          <div class="aspect-[3/4] bg-blush-100 mb-5 flex items-center justify-center relative overflow-hidden">
+            <span class="font-serif text-7xl text-blush-500 group-hover:scale-110 transition duration-500">SR</span>
+            <div class="absolute bottom-0 inset-x-0 py-4 bg-ink/90 text-white flex justify-center gap-5 translate-y-full group-hover:translate-y-0 transition duration-300">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <h3 class="font-serif text-2xl">Sara Rehman</h3><p class="text-xs tracking-widest uppercase text-ink/50 mt-1">Gemologist</p>
+        </div>
+        <div class="reveal group text-center">
+          <div class="aspect-[3/4] bg-blush mb-5 flex items-center justify-center relative overflow-hidden">
+            <span class="font-serif text-7xl text-white group-hover:scale-110 transition duration-500">OH</span>
+            <div class="absolute bottom-0 inset-x-0 py-4 bg-ink/90 text-white flex justify-center gap-5 translate-y-full group-hover:translate-y-0 transition duration-300">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <h3 class="font-serif text-2xl">Omar Hayat</h3><p class="text-xs tracking-widest uppercase text-ink/50 mt-1">Customer Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 lg:py-32 bg-blush-50">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="eyebrow mb-4">FAQ</p>
+        <h2 class="font-serif text-4xl lg:text-5xl">Good to know</h2>
+      </div>
+      <div class="divide-y divide-blush-300/70 border-y border-blush-300/70 reveal">
+        <div class="faq-item open">
+          <button class="faq-btn w-full flex justify-between items-center py-6 text-left"><span class="font-serif text-xl">What materials do you use?</span><i class="faq-icon fa-solid fa-plus text-blush-500"></i></button>
+          <div class="faq-body"><p class="pb-6 text-sm text-ink/70 leading-relaxed">All pieces are crafted from recycled sterling silver, 14k gold-filled or 18k gold vermeil, set with ethically sourced stones.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn w-full flex justify-between items-center py-6 text-left"><span class="font-serif text-xl">Is the jewelry waterproof?</span><i class="faq-icon fa-solid fa-plus text-blush-500"></i></button>
+          <div class="faq-body"><p class="pb-6 text-sm text-ink/70 leading-relaxed">Yes. Our pieces are designed to resist tarnish and are safe for showers and swimming. We recommend removing them for harsh chemicals.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn w-full flex justify-between items-center py-6 text-left"><span class="font-serif text-xl">How long does shipping take?</span><i class="faq-icon fa-solid fa-plus text-blush-500"></i></button>
+          <div class="faq-body"><p class="pb-6 text-sm text-ink/70 leading-relaxed">Domestic orders arrive in 2–4 business days. International orders typically take 5–10 business days with full tracking.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn w-full flex justify-between items-center py-6 text-left"><span class="font-serif text-xl">Can I return or exchange a piece?</span><i class="faq-icon fa-solid fa-plus text-blush-500"></i></button>
+          <div class="faq-body"><p class="pb-6 text-sm text-ink/70 leading-relaxed">Absolutely. Unworn items can be returned or exchanged within 30 days. Engraved or custom pieces are final sale.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn w-full flex justify-between items-center py-6 text-left"><span class="font-serif text-xl">Do you offer custom designs?</span><i class="faq-icon fa-solid fa-plus text-blush-500"></i></button>
+          <div class="faq-body"><p class="pb-6 text-sm text-ink/70 leading-relaxed">Yes — from engraving to fully bespoke bridal sets. Send us a message using the form below and our team will reply within 24 hours.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16 reveal">
+        <p class="eyebrow mb-4">Get in touch</p>
+        <h2 class="font-serif text-4xl lg:text-5xl">We'd love to hear from you</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-10">
+        <form id="contactForm" class="reveal bg-blush-50 p-8 sm:p-10 space-y-5" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="text-xs tracking-widest uppercase text-ink/60" for="name">Name</label>
+              <input id="name" name="name" type="text" required class="mt-2 w-full bg-white border border-transparent focus:border-blush-500 outline-none px-4 py-3 text-sm" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="text-xs tracking-widest uppercase text-ink/60" for="email">Email</label>
+              <input id="email" name="email" type="email" required class="mt-2 w-full bg-white border border-transparent focus:border-blush-500 outline-none px-4 py-3 text-sm" placeholder="you@email.com" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs tracking-widest uppercase text-ink/60" for="topic">Topic</label>
+            <select id="topic" name="topic" class="mt-2 w-full bg-white border border-transparent focus:border-blush-500 outline-none px-4 py-3 text-sm">
+              <option>General enquiry</option><option>Order support</option><option>Custom design</option><option>Wholesale</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs tracking-widest uppercase text-ink/60" for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required class="mt-2 w-full bg-white border border-transparent focus:border-blush-500 outline-none px-4 py-3 text-sm resize-none" placeholder="How can we help?"></textarea>
+          </div>
+          <p id="formMsg" class="text-sm hidden"></p>
+          <button type="submit" class="w-full bg-ink text-white py-4 text-sm tracking-widest uppercase hover:bg-blush-500 transition"><i class="fa-regular fa-paper-plane mr-2"></i>Send message</button>
+        </form>
+
+        <div class="reveal flex flex-col gap-6">
+          <div class="flex-1 min-h-[320px] overflow-hidden border border-blush">
+            <iframe title="Alora Jewels location map"
+              src="https://www.google.com/maps?q=Gulberg+III+Lahore+Pakistan&output=embed"
+              class="w-full h-full min-h-[320px] grayscale-[40%]" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 text-sm">
+            <div class="flex gap-3"><i class="fa-solid fa-location-dot text-blush-500 mt-1"></i><p>Gulberg III,<br />Lahore, Pakistan</p></div>
+            <div class="flex gap-3"><i class="fa-solid fa-envelope text-blush-500 mt-1"></i><p>hello@alorajewels.com</p></div>
+            <div class="flex gap-3"><i class="fa-solid fa-phone text-blush-500 mt-1"></i><p>+92 300 000 0000<br /><span class="text-xs text-ink/50">Mon–Sat, 10–7</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="bg-blush py-16">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div><h3 class="font-serif text-3xl">Join the Alora circle</h3><p class="text-sm text-ink/70 mt-1">Early access, private sales and 10% off your first order.</p></div>
+      <form class="flex w-full md:w-auto" onsubmit="event.preventDefault(); this.innerHTML='<p class=&quot;font-serif text-xl&quot;>Thank you ♡</p>'">
+        <input type="email" required placeholder="Your email" class="flex-1 md:w-64 px-4 py-3 text-sm outline-none" />
+        <button class="bg-ink text-white px-6 text-sm hover:bg-blush-500 transition" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white/70 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <a href="#home" class="font-serif text-2xl tracking-[.25em] uppercase text-white flex items-center gap-2"><i class="fa-regular fa-gem text-blush"></i> Alora</a>
+        <p class="text-sm mt-4 max-w-xs">Minimalist jewelry made to be lived in. Crafted with care since 2014.</p>
+      </div>
+      <div><h4 class="text-white text-sm tracking-widest uppercase mb-4">Shop</h4><ul class="space-y-2 text-sm"><li><a class="hover:text-blush" href="#collections">Rings</a></li><li><a class="hover:text-blush" href="#collections">Necklaces</a></li><li><a class="hover:text-blush" href="#collections">Earrings</a></li><li><a class="hover:text-blush" href="#collections">Bracelets</a></li></ul></div>
+      <div><h4 class="text-white text-sm tracking-widest uppercase mb-4">Company</h4><ul class="space-y-2 text-sm"><li><a class="hover:text-blush" href="#about">Our story</a></li><li><a class="hover:text-blush" href="#team">Team</a></li><li><a class="hover:text-blush" href="#faq">FAQ</a></li><li><a class="hover:text-blush" href="#contact">Contact</a></li></ul></div>
+      <div><h4 class="text-white text-sm tracking-widest uppercase mb-4">Follow</h4>
+        <div class="flex gap-4 text-lg"><a class="hover:text-blush" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a class="hover:text-blush" href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a><a class="hover:text-blush" href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a class="hover:text-blush" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></div>
+        <div class="flex gap-3 mt-6 text-2xl text-white/50"><i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i><i class="fa-brands fa-cc-paypal"></i><i class="fa-brands fa-apple-pay"></i></div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/10 text-xs flex flex-col sm:flex-row justify-between gap-2">
+      <p>© <span id="year"></span> Alora Jewels. All rights reserved.</p>
+      <p>Privacy · Terms · Shipping</p>
+    </div>
+  </footer>
+
+  <button id="toTop" aria-label="Back to top" class="fixed bottom-6 right-6 w-11 h-11 rounded-full bg-blush text-ink shadow-lg opacity-0 pointer-events-none transition z-40"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Mobile menu */
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    /* FAQ accordion */
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    /* Contact form */
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const { name, email, message } = form;
+      msg.classList.remove('hidden');
+      if (!name.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value) || message.value.trim().length < 5) {
+        msg.className = 'text-sm text-red-500';
+        msg.textContent = 'Please fill in your name, a valid email and a message.';
+        return;
+      }
+      msg.className = 'text-sm text-green-600';
+      msg.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i>Thank you! We\'ll get back to you within 24 hours.';
+      form.reset();
+    });
+
+    /* Testimonial slider */
+    const slides = [...document.querySelectorAll('.t-slide')];
+    const dotsWrap = document.getElementById('tDots');
+    let cur = 0, timer;
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'w-2 h-2 rounded-full bg-ink/30 transition';
+      d.setAttribute('aria-label', 'Slide ' + (i + 1));
+      d.onclick = () => go(i);
+      dotsWrap.appendChild(d);
+    });
+    function go(n) {
+      const next = (n + slides.length) % slides.length;
+      if (next === cur && slides[cur].style.opacity === '1') return;
+      gsap.to(slides[cur], { opacity: 0, y: -20, duration: .4, onComplete: (c => () => c.classList.add('pointer-events-none'))(slides[cur]) });
+      slides[next].classList.remove('pointer-events-none');
+      gsap.fromTo(slides[next], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, delay: .3 });
+      cur = next;
+      [...dotsWrap.children].forEach((d, i) => d.classList.toggle('!bg-ink', i === cur));
+      d_reset();
+    }
+    function d_reset() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); }
+    document.getElementById('tPrev').onclick = () => go(cur - 1);
+    document.getElementById('tNext').onclick = () => go(cur + 1);
+    gsap.set(slides[0], { opacity: 1 });
+    dotsWrap.children[0].classList.add('!bg-ink');
+    d_reset();
+
+    /* Back to top */
+    const toTop = document.getElementById('toTop');
+    toTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 600;
+      toTop.classList.toggle('opacity-0', !show);
+      toTop.classList.toggle('pointer-events-none', !show);
+    });
+
+    /* GSAP */
+    gsap.registerPlugin(ScrollTrigger);
+
+    const tl = gsap.timeline();
+    tl.to('#loader', { yPercent: -100, duration: .9, ease: 'power4.inOut', delay: .6 })
+      .set('#loader', { display: 'none' })
+      .from('.hero-in', { y: 40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out' }, '-=.3');
+
+    gsap.to('#heroGem', { y: -14, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.float-card', { y: -10, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: .6 });
+
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.fromTo(el, { y: 50, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+
+    document.querySelectorAll('.count').forEach(el => {
+      const to = +el.dataset.to, dec = +(el.dataset.dec || 0), obj = { v: 0 };
+      ScrollTrigger.create({
+        trigger: el, start: 'top 90%', once: true,
+        onEnter: () => gsap.to(obj, { v: to, duration: 2, ease: 'power2.out', onUpdate: () => { el.textContent = dec ? (obj.v / 10).toFixed(1) : Math.round(obj.v); } })
+      });
+    });
+
+    document.querySelectorAll('.bar').forEach(b => {
+      gsap.fromTo(b, { width: 0 }, { width: b.dataset.w, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 95%' } });
+    });
+
+    gsap.to('.grain', { backgroundPosition: '40px 40px', scrollTrigger: { trigger: '#home', scrub: true } });
+  </script>
+</body>
+</html>
